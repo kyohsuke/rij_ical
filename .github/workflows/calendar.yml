@@ -5,7 +5,7 @@ on:
     branches:
       - source
   schedule:
-    - cron: '10 * * * *'
+    - cron: "13 * * * *"
 jobs:
   build:
     runs-on: ubuntu-latest
