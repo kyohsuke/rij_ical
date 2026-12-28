@@ -31,7 +31,11 @@ jobs:
         run: mkdir public
 
       - name: Build
-        run: python generate_ics.py && cp rtaijw2026.ics ./public
+        run: |
+          TS=$(date +%s%3N)
+          URL="https://rtain.jp/schedule/data/rtaijw2026.json?_=${TS}"
+          OUTPUT="./public/rtaijw2026.ics"
+          python generate_ics_from_json.py "${URL}" "${OUTPUT}"
 
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
